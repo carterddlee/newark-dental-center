@@ -40,4 +40,14 @@ try {
   b.hidden = false;
 } catch (e) {}
 
+// Star rating: draws 5 stars filled to match data-rating (e.g. 4.5)
+document.querySelectorAll('.stars[data-rating]').forEach((el, n) => {
+  const r = parseFloat(el.dataset.rating) || 0;
+  const path = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z';
+  el.innerHTML = [0, 1, 2, 3, 4].map(i => {
+    const fill = Math.max(0, Math.min(1, r - i)) * 100, id = `s${n}-${i}`;
+    return `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}"><stop offset="${fill}%" stop-color="#f2a93b"/><stop offset="${fill}%" stop-color="#e3e8ee"/></linearGradient></defs><path d="${path}" fill="url(#${id})"/></svg>`;
+  }).join('');
+});
+
 document.getElementById('yr').textContent = new Date().getFullYear();
