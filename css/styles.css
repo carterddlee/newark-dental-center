@@ -40,9 +40,6 @@ section{padding:clamp(72px,9vw,120px) 0}
 .btn svg{width:18px;height:18px}
 
 /* Header */
-.topbar{background:var(--navy);color:#dce6f0;font-size:.85rem}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px 0;flex-wrap:wrap}
-.topbar a{text-decoration:none;color:#fff;font-weight:600}
 header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
 header.site.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(23,50,77,.5)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
@@ -218,7 +215,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:.92rem;col
   .nav ul.open{top:72px}
   .nav-cta .btn-primary{padding:11px 16px;font-size:.88rem}
   .nav-cta .btn-primary .lbl-long{display:none}
-  .topbar .addr{display:none}
   .svc-grid{grid-template-columns:1fr}
   .values .wrap{grid-template-columns:1fr}
   .values .item{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -232,13 +228,5 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;font-size:.92rem;col
 /* Multi-page additions */
 .nav ul a[aria-current="page"]{background:var(--soft);color:var(--navy);font-weight:600}
 .page-first{padding-top:clamp(48px,6vw,80px)}
-.explore{background:var(--soft)}
-.explore-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.explore a.card{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);text-decoration:none;transition:transform .25s,box-shadow .25s}
-.explore a.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.explore a.card h3{font-family:var(--sans);font-weight:700;font-size:1.1rem}
-.explore a.card p{color:var(--muted);font-size:.93rem}
-.explore a.card span{margin-top:auto;padding-top:8px;font-weight:600;color:var(--teal);font-size:.92rem}
-@media (max-width:900px){.explore-grid{grid-template-columns:1fr}}
-@media (max-width:560px){.explore-grid{grid-template-columns:1fr}}
-.doctors + .book,.tech + .book,.explore + .book{padding-top:clamp(72px,9vw,120px)}
+.doctors + .book,.tech + .book{padding-top:clamp(72px,9vw,120px)}
+.values + .book{padding-top:clamp(16px,3vw,40px)}
